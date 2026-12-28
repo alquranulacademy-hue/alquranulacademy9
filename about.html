@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKTMZRDC6B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CKTMZRDC6B');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us — Al Quranul Academy</title>
@@ -29,7 +38,7 @@
 <meta name="twitter:description" content="Our story, mission, vision, and teaching method at Al Quranul Academy, a trusted online Quran academy for families worldwide.">
 <meta name="twitter:image" content="https://www.alquranulacademy.com/assets/logo.png">
 
-<link rel="stylesheet" href="css/style.css?v=20261027b">
+<link rel="stylesheet" href="css/style.css?v=20261109a">
 
 <script type="application/ld+json">
 {
@@ -303,6 +312,9 @@ fbq('track', 'PageView');
   <a class="wa-float" href="https://wa.me/201551426055" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-fb-event="Contact">
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.04 3C9.37 3 3.96 8.4 3.96 15.05c0 2.24.62 4.33 1.7 6.13L3 29l8.02-2.6a12.9 12.9 0 0 0 5.02 1.01h.01c6.66 0 12.07-5.4 12.07-12.05C28.12 8.71 22.7 3 16.04 3zm0 22.05h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-3.78 1.23 1.24-3.68-.24-.38a9.98 9.98 0 0 1-1.55-5.55c0-5.53 4.5-10.03 10.05-10.03 2.69 0 5.2 1.05 7.1 2.95a9.96 9.96 0 0 1 2.94 7.1c0 5.53-4.5 10-10.28 10zm5.5-7.5c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.45 1.06 2.86 1.2 3.05.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
   </a>
+  <button class="chat-float" id="tawkChatBtn" type="button" aria-label="Chat with us">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+  </button>
 
 <!-- Firebase (module) must run first. main.js defines the static fallback
      content/behavior (and is safe to run even if Firebase never loads).
@@ -310,8 +322,31 @@ fbq('track', 'PageView');
      the page (notice bar, courses/blog listings, course/post detail) —
      falling back to exactly what's already on the page otherwise. -->
 <script type="module" src="js/firebase.js"></script>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=20261109a" defer></script>
 <script src="js/site-data.js" defer></script>
 <script src="js/i18n.js?v=20261106a" defer></script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6aee6f5cc813163c3561aac7/1k6pm625e';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<script>
+  // tawk.to: hide the default bubble (it floats too high on phones);
+  // our own button above WhatsApp opens the chat instead.
+  var Tawk_API = Tawk_API || {};
+  Tawk_API.onLoad = function(){ Tawk_API.hideWidget(); };
+  Tawk_API.onChatMinimized = function(){ Tawk_API.hideWidget(); };
+  document.getElementById('tawkChatBtn').addEventListener('click', function(){
+    if (window.Tawk_API && Tawk_API.maximize) { Tawk_API.showWidget(); Tawk_API.maximize(); }
+  });
+</script>
 </body>
 </html>
