@@ -115,6 +115,27 @@ document.addEventListener('DOMContentLoaded', function () {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---- Hero stats count-up (UI/UX batch 2026-11-09) ---- */
+  var statNums = document.querySelectorAll('.hero-stats strong[data-count]');
+  if (statNums.length) {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    statNums.forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (!isFinite(target)) return;
+      if (reduceMotion) { el.textContent = target + suffix; return; }
+      var start = null, dur = 1200;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
   /* ---- Generic form "submit" handling (static demo — used by Admission/Contact) ---- */
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -148,6 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!ftStatusBox) return;
       ftStatusBox.textContent = message;
       ftStatusBox.classList.add('show');
+      ftStatusBox.classList.toggle('is-error', type === 'error');
       if (type === 'error') {
         ftStatusBox.style.background = '#FBEAEA';
         ftStatusBox.style.borderColor = '#D9534F';
@@ -314,12 +336,18 @@ document.addEventListener('DOMContentLoaded', function () {
     var slug = params.get('course') || 'noorani-qaida';
     var c = COURSES[slug] || COURSES['noorani-qaida'];
     fillCourse(c);
+    // Canonical: this exact course URL, so Google indexes each course
+    // separately instead of as an alternate of the bare template page.
+    setSelfCanonical('course', COURSES[slug] ? slug : 'noorani-qaida');
   }
 
   if (document.body.getAttribute('data-page') === 'blog-post') {
     var bslug = params.get('post') || Object.keys(BLOG_POSTS)[0];
     var post = BLOG_POSTS[bslug] || BLOG_POSTS[Object.keys(BLOG_POSTS)[0]];
     fillPost(post);
+    // Canonical: this exact blog-post URL, so Google indexes each article
+    // separately instead of as an alternate of the bare template page.
+    setSelfCanonical('post', BLOG_POSTS[bslug] ? bslug : Object.keys(BLOG_POSTS)[0]);
   }
 
   /* ---- Contact form: live submission via the SAME Google Apps Script Web
@@ -355,6 +383,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!ctStatusBox) return;
       ctStatusBox.textContent = message;
       ctStatusBox.classList.add('show');
+      ctStatusBox.classList.toggle('is-error', type === 'error');
       if (type === 'error') {
         ctStatusBox.style.background = '#FBEAEA';
         ctStatusBox.style.borderColor = '#D9534F';
@@ -500,7 +529,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function adSetStatus(type, message) {
       if (!adStatusBox) return;
       adStatusBox.textContent = message;
-      adStatusBox.style.display = 'block';
+      adStatusBox.style.display = '';
+      adStatusBox.classList.add('show');
+      adStatusBox.classList.toggle('is-error', type === 'error');
       if (type === 'error') {
         adStatusBox.style.background = '#FBEAEA';
         adStatusBox.style.borderColor = '#D9534F';
@@ -787,6 +818,17 @@ var COURSES = {
   }
 };
 
+/* SEO: point the canonical link at this exact parameterized URL, so Google
+   indexes each course / blog post as its own page instead of treating it
+   as an "Alternate page with proper canonical tag" of the bare template.
+   Built clean (origin + path + the one param) so tracking params never
+   leak into the canonical. */
+function setSelfCanonical(param, value) {
+  var canon = document.querySelector('link[rel="canonical"]');
+  if (!canon || !value) return;
+  canon.href = window.location.origin + window.location.pathname + '?' + param + '=' + encodeURIComponent(value);
+}
+
 function fillCourse(c) {
   document.querySelectorAll('[data-c-title]').forEach(function (el) { el.textContent = c.title; });
   document.querySelectorAll('[data-c-tagline]').forEach(function (el) { el.textContent = c.tagline; });
@@ -820,6 +862,22 @@ function fillCourse(c) {
     });
   }
   document.title = c.title + ' Course — Al Quranul Academy';
+  // SEO: per-course meta description + Course structured data (JSON-LD)
+  var metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', c.tagline);
+  var oldLd = document.getElementById('course-jsonld');
+  if (oldLd) oldLd.remove();
+  var ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.id = 'course-jsonld';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: c.title,
+    description: c.overview,
+    provider: { '@type': 'EducationalOrganization', name: 'Al Quranul Academy', url: 'https://www.alquranulacademy.com/' }
+  });
+  document.head.appendChild(ld);
 }
 
 /* =====================================================

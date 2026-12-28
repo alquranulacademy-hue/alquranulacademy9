@@ -104,9 +104,10 @@
     var list = active === 'all' ? BOOKS : BOOKS.filter(function (b) { return b.cat === active; });
     gridEl.innerHTML = '';
     if (emptyEl) emptyEl.hidden = list.length > 0;
-    list.forEach(function (b) {
+    list.forEach(function (b, i) {
       var card = document.createElement('article');
       card.className = 'card book-card';
+      card.style.animationDelay = (i * 70) + 'ms';
       var actions = b.file
         ? '<a class="btn btn-primary btn-sm" href="' + esc(b.file) + '" target="_blank" rel="noopener">Read</a>'
           + '<a class="btn btn-sm book-download" href="' + esc(b.file) + '" download>Download</a>'
